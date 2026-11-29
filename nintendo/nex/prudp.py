@@ -1228,8 +1228,8 @@ class PRUDPClient:
 	async def process_other(self, packet: PRUDPPacket) -> None:
 		connection_signature = self._packet_encoder.calc_connection_signature(self._remote_addr)
 		# In the friends server (and maybe v0/other games?) the client sends unreliable ACK pings, this is just a way of handling it
-		if (packet.type == prudp.TYPE_PING and packet.flags & prudp.FLAG_ACK and packet.signature == bytes(4)):
-        	return
+		if (packet.type == TYPE_PING and packet.flags & FLAG_ACK and packet.signature == bytes(4)):
+			return
 		if packet.signature != self._packet_encoder.calc_packet_signature(packet, self._session_key, connection_signature):
 			raise ValueError("Received packet with invalid signature")
 		
