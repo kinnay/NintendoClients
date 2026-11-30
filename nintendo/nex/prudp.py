@@ -1034,7 +1034,7 @@ class PRUDPClient:
 		await self.send_packet(packet)
 	
 	async def send_ping(self) -> None:
-		packet = PRUDPPacket(TYPE_PING, FLAG_RELIABLE | FLAG_NEED_ACK)
+		packet = PRUDPPacket(TYPE_PING, FLAG_NEED_ACK)
 		await self.send_packet(packet)
 	
 	async def send_syn(self) -> None:
