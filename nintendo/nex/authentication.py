@@ -25,6 +25,7 @@ class AuthenticationInfo(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['token']:
 			if getattr(self, field) is None:
@@ -63,6 +64,7 @@ class RVConnectionData(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def max_version(self, settings):
 		version = 0
 		if settings["nex.version"] >= 30500:
@@ -112,6 +114,7 @@ class ValidateAndRequestTicketParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['username', 'data', 'nex_version', 'client_version']:
 			if getattr(self, field) is None:
@@ -155,6 +158,7 @@ class ValidateAndRequestTicketResult(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'ticket', 'server_url', 'server_time', 'server_name', 'source_key']:
 			if getattr(self, field) is None:

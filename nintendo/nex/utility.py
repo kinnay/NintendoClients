@@ -23,6 +23,7 @@ class UniqueIdInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	

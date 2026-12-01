@@ -47,6 +47,7 @@ class RankingOrderParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -91,6 +92,7 @@ class RankingRankData(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'unique_id', 'rank', 'category', 'score', 'groups', 'param', 'common_data']:
 			if getattr(self, field) is None:
@@ -143,6 +145,7 @@ class RankingResult(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data', 'total', 'since_time']:
 			if getattr(self, field) is None:
@@ -177,6 +180,7 @@ class RankingCachedResult(RankingResult):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['created_time', 'expired_time', 'max_length']:
 			if getattr(self, field) is None:
@@ -210,6 +214,7 @@ class RankingStats(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['stats']:
 			if getattr(self, field) is None:
@@ -243,6 +248,7 @@ class RankingScoreData(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['category', 'score', 'order', 'update_mode', 'groups', 'param']:
 			if getattr(self, field) is None:
@@ -283,6 +289,7 @@ class RankingChangeAttributesParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['flags', 'groups', 'param']:
 			if getattr(self, field) is None:
@@ -317,6 +324,7 @@ class CompetitionRankingInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['id', 'num_participants', 'team_scores']:
 			if getattr(self, field) is None:
@@ -350,6 +358,7 @@ class CompetitionRankingInfoGetParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['rank_order']:
 			if getattr(self, field) is None:
@@ -387,6 +396,7 @@ class CompetitionRankingUploadScoreParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['id', 'season_id', 'unk3', 'score', 'team_id', 'team_score', 'is_first_upload', 'metadata']:
 			if getattr(self, field) is None:

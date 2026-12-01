@@ -39,6 +39,7 @@ class ScreeningDataStoreContentParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'content_data_id', 'ugc_type', 'language', 'search_key']:
 			if getattr(self, field) is None:
@@ -78,6 +79,7 @@ class ScreeningUgcViolationParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['category', 'reason', 'context', 'screenshot_data_id']:
 			if getattr(self, field) is None:
@@ -113,6 +115,7 @@ class ScreeningContextInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['key', 'value']:
 			if getattr(self, field) is None:

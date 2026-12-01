@@ -135,6 +135,7 @@ class DataStoreChangeMetaCompareParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['comparison_flag', 'name', 'period', 'meta_binary', 'tags', 'referred_count', 'data_type', 'status']:
 			if getattr(self, field) is None:
@@ -194,6 +195,7 @@ class DataStoreChangeMetaParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'modifies_flag', 'name', 'period', 'meta_binary', 'tags', 'update_password', 'referred_count', 'data_type', 'status']:
 			if getattr(self, field) is None:
@@ -256,6 +258,7 @@ class DataStoreChangeMetaParamV1(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'modifies_flag', 'name', 'period', 'meta_binary', 'tags', 'update_password']:
 			if getattr(self, field) is None:
@@ -301,6 +304,7 @@ class DataStoreCompletePostParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'success']:
 			if getattr(self, field) is None:
@@ -332,6 +336,7 @@ class DataStoreCompletePostParamV1(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'success']:
 			if getattr(self, field) is None:
@@ -364,6 +369,7 @@ class DataStoreCompleteUpdateParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'version', 'success']:
 			if getattr(self, field) is None:
@@ -397,6 +403,7 @@ class DataStoreDeleteParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'update_password']:
 			if getattr(self, field) is None:
@@ -430,6 +437,7 @@ class DataStoreGetMetaParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -463,6 +471,7 @@ class DataStoreGetNewArrivedNotificationsParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['last_notification_id', 'limit']:
 			if getattr(self, field) is None:
@@ -493,6 +502,7 @@ class DataStoreGetNotificationUrlParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['previous_url']:
 			if getattr(self, field) is None:
@@ -521,6 +531,7 @@ class DataStoreGetSpecificMetaParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_ids']:
 			if getattr(self, field) is None:
@@ -549,6 +560,7 @@ class DataStoreGetSpecificMetaParamV1(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_ids']:
 			if getattr(self, field) is None:
@@ -578,6 +590,7 @@ class DataStoreKeyValue(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['key', 'value']:
 			if getattr(self, field) is None:
@@ -626,6 +639,7 @@ class DataStoreMetaInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'owner_id', 'size', 'name', 'data_type', 'meta_binary', 'create_time', 'update_time', 'period', 'status', 'referred_count', 'refer_data_id', 'flag', 'referred_time', 'expire_time', 'tags', 'ratings']:
 			if getattr(self, field) is None:
@@ -691,6 +705,7 @@ class DataStoreNotification(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['notification_id', 'data_id']:
 			if getattr(self, field) is None:
@@ -722,6 +737,7 @@ class DataStoreNotificationV1(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['notification_id', 'data_id']:
 			if getattr(self, field) is None:
@@ -754,6 +770,7 @@ class DataStorePasswordInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'access_password', 'update_password']:
 			if getattr(self, field) is None:
@@ -787,6 +804,7 @@ class DataStorePermission(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -817,6 +835,7 @@ class DataStorePersistenceInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['owner_id', 'slot_id', 'data_id']:
 			if getattr(self, field) is None:
@@ -850,6 +869,7 @@ class DataStorePersistenceInitParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -879,6 +899,7 @@ class DataStorePersistenceTarget(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -911,6 +932,7 @@ class DataStorePrepareGetParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		if settings["nex.version"] >= 30500:
 			pass
@@ -949,6 +971,7 @@ class DataStorePrepareGetParamV1(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id']:
 			if getattr(self, field) is None:
@@ -991,6 +1014,7 @@ class DataStorePreparePostParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['size', 'name', 'data_type', 'meta_binary', 'flag', 'period']:
 			if getattr(self, field) is None:
@@ -1059,6 +1083,7 @@ class DataStorePreparePostParamV1(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['size', 'name', 'flag', 'period', 'tags', 'rating_init_param']:
 			if getattr(self, field) is None:
@@ -1110,6 +1135,7 @@ class DataStorePrepareUpdateParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'size', 'update_password', 'extra_data']:
 			if getattr(self, field) is None:
@@ -1145,6 +1171,7 @@ class DataStoreRateObjectParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['rating_value', 'access_password']:
 			if getattr(self, field) is None:
@@ -1177,6 +1204,7 @@ class DataStoreRatingInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['total_value', 'count', 'initial_value']:
 			if getattr(self, field) is None:
@@ -1210,6 +1238,7 @@ class DataStoreRatingInfoWithSlot(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['slot']:
 			if getattr(self, field) is None:
@@ -1247,6 +1276,7 @@ class DataStoreRatingInitParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['flag', 'internal_flag', 'lock_type', 'initial_value', 'range_min', 'range_max', 'period_hour', 'period_duration']:
 			if getattr(self, field) is None:
@@ -1290,6 +1320,7 @@ class DataStoreRatingInitParamWithSlot(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['slot']:
 			if getattr(self, field) is None:
@@ -1323,6 +1354,7 @@ class DataStoreRatingLog(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['is_rated', 'pid', 'rating_value', 'lock_expiration_time']:
 			if getattr(self, field) is None:
@@ -1358,6 +1390,7 @@ class DataStoreRatingTarget(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'slot']:
 			if getattr(self, field) is None:
@@ -1391,6 +1424,7 @@ class DataStoreReqGetAdditionalMeta(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['owner_id', 'data_type', 'version', 'meta_binary']:
 			if getattr(self, field) is None:
@@ -1429,6 +1463,7 @@ class DataStoreReqGetInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['url', 'headers', 'size', 'root_ca_cert']:
 			if getattr(self, field) is None:
@@ -1474,6 +1509,7 @@ class DataStoreReqGetInfoV1(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['url', 'headers', 'size', 'root_ca_cert']:
 			if getattr(self, field) is None:
@@ -1511,6 +1547,7 @@ class DataStoreReqGetNotificationUrlInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['url', 'key', 'query', 'root_ca_cert']:
 			if getattr(self, field) is None:
@@ -1549,6 +1586,7 @@ class DataStoreReqPostInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'url', 'headers', 'form', 'root_ca_cert']:
 			if getattr(self, field) is None:
@@ -1589,6 +1627,7 @@ class DataStoreReqPostInfoV1(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'url', 'headers', 'form', 'root_ca_cert']:
 			if getattr(self, field) is None:
@@ -1629,6 +1668,7 @@ class DataStoreReqUpdateInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['version', 'url', 'headers', 'form', 'root_ca_cert']:
 			if getattr(self, field) is None:
@@ -1683,6 +1723,7 @@ class DataStoreSearchParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -1747,6 +1788,7 @@ class DataStoreSearchResult(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['total_count', 'result', 'total_count_type']:
 			if getattr(self, field) is None:
@@ -1783,6 +1825,7 @@ class DataStoreSpecificMetaInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'owner_id', 'size', 'data_type', 'version']:
 			if getattr(self, field) is None:
@@ -1823,6 +1866,7 @@ class DataStoreSpecificMetaInfoV1(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'owner_id', 'size', 'data_type', 'version']:
 			if getattr(self, field) is None:
@@ -1861,6 +1905,7 @@ class DataStoreTouchObjectParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'lock_id', 'access_password']:
 			if getattr(self, field) is None:
@@ -1894,6 +1939,7 @@ class GetCoursesParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_ids']:
 			if getattr(self, field) is None:
@@ -1923,6 +1969,7 @@ class GetCoursesEventParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -1949,6 +1996,7 @@ class SearchCommentsInOrderParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id']:
 			if getattr(self, field) is None:
@@ -1981,6 +2029,7 @@ class GetEventCourseGhostParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'time', 'count']:
 			if getattr(self, field) is None:
@@ -2013,6 +2062,7 @@ class GetEventCourseHistogramParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id']:
 			if getattr(self, field) is None:
@@ -2043,6 +2093,7 @@ class GetUserOrCourseParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['code']:
 			if getattr(self, field) is None:
@@ -2076,6 +2127,7 @@ class GetUsersParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pids']:
 			if getattr(self, field) is None:
@@ -2111,6 +2163,7 @@ class RegisterUserParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['name', 'unk2', 'language', 'country', 'device_id']:
 			if getattr(self, field) is None:
@@ -2151,6 +2204,7 @@ class SearchCoursesPostedByParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pids']:
 			if getattr(self, field) is None:
@@ -2185,6 +2239,7 @@ class SearchCoursesPositiveRatedByParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['count', 'pid']:
 			if getattr(self, field) is None:
@@ -2219,6 +2274,7 @@ class SearchCoursesPlayedByParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['count', 'pid']:
 			if getattr(self, field) is None:
@@ -2253,6 +2309,7 @@ class SearchCoursesEndlessModeParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['count', 'difficulty']:
 			if getattr(self, field) is None:
@@ -2287,6 +2344,7 @@ class SearchCoursesFirstClearParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid']:
 			if getattr(self, field) is None:
@@ -2321,6 +2379,7 @@ class SearchCoursesBestTimeParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid']:
 			if getattr(self, field) is None:
@@ -2353,6 +2412,7 @@ class SearchCoursesEventParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -2380,6 +2440,7 @@ class SearchCoursesLatestParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -2410,6 +2471,7 @@ class SearchUsersPlayedCourseParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'count']:
 			if getattr(self, field) is None:
@@ -2444,6 +2506,7 @@ class SearchUsersClearedCourseParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'count']:
 			if getattr(self, field) is None:
@@ -2478,6 +2541,7 @@ class SearchUsersPositiveRatedCourseParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'count']:
 			if getattr(self, field) is None:
@@ -2513,6 +2577,7 @@ class SearchCoursesPointRankingParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['difficulty']:
 			if getattr(self, field) is None:
@@ -2549,6 +2614,7 @@ class SearchUsersUserPointParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['buffer']:
 			if getattr(self, field) is None:
@@ -2589,6 +2655,7 @@ class SyncUserProfileParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['username', 'unk2', 'unk3', 'country', 'unk4', 'unk5', 'unk_guid', 'unk6']:
 			if getattr(self, field) is None:
@@ -2634,6 +2701,7 @@ class GetWorldMapParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['ids']:
 			if getattr(self, field) is None:
@@ -2664,6 +2732,7 @@ class SearchWorldMapPickUpParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['count']:
 			if getattr(self, field) is None:
@@ -2693,6 +2762,7 @@ class SearchWorldMapPlayedByParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk1', 'unk2']:
 			if getattr(self, field) is None:
@@ -2724,6 +2794,7 @@ class BadgeInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk1', 'unk2']:
 			if getattr(self, field) is None:
@@ -2771,6 +2842,7 @@ class CommentInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk1', 'unk2', 'unk3', 'unk4', 'unk5', 'unk6', 'unk7', 'unk8', 'unk9', 'unk10', 'unk11', 'unk12', 'unk13', 'unk14', 'unk15', 'unk16', 'unk17']:
 			if getattr(self, field) is None:
@@ -2836,6 +2908,7 @@ class DeathPositionInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'x', 'y', 'is_subworld']:
 			if getattr(self, field) is None:
@@ -2874,6 +2947,7 @@ class CommentPictureReqGetInfoWithoutHeaders(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['url', 'data_type', 'unk1', 'unk2', 'filename']:
 			if getattr(self, field) is None:
@@ -2936,6 +3010,7 @@ class CourseInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'code', 'owner_id', 'name', 'description', 'game_style', 'course_theme', 'upload_time', 'difficulty', 'tag1', 'tag2', 'unk1', 'clear_condition', 'clear_condition_magnitude', 'unk2', 'unk3', 'play_stats', 'ratings', 'unk4', 'comment_stats', 'unk9', 'unk10', 'unk11', 'unk12']:
 			if getattr(self, field) is None:
@@ -3028,6 +3103,7 @@ class WorldMapInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['id', 'owner_id', 'unk1', 'worlds', 'levels', 'unk2', 'unk3', 'data_ids', 'unk4', 'unk5', 'unk6', 'unk7']:
 			if getattr(self, field) is None:
@@ -3083,6 +3159,7 @@ class CourseTimeStats(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['first_completion', 'world_record_holder', 'world_record', 'upload_time']:
 			if getattr(self, field) is None:
@@ -3119,6 +3196,7 @@ class EventCourseGhostInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['time', 'pid']:
 			if getattr(self, field) is None:
@@ -3157,6 +3235,7 @@ class EventCourseHistogram(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data_id', 'unk1', 'unk2', 'unk3', 'values', 'medals', 'unk4']:
 			if getattr(self, field) is None:
@@ -3219,6 +3298,7 @@ class EventCourseInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def max_version(self, settings):
 		version = 0
 		version = 1
@@ -3304,6 +3384,7 @@ class EventCourseStatusInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk1', 'unk2', 'unk3']:
 			if getattr(self, field) is None:
@@ -3340,6 +3421,7 @@ class EventCourseThumbnail(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['url', 'headers', 'filesize', 'root_ca_cert', 'filename']:
 			if getattr(self, field) is None:
@@ -3380,6 +3462,7 @@ class RelationObjectReqGetInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['url', 'data_type', 'size', 'unk', 'filename']:
 			if getattr(self, field) is None:
@@ -3417,6 +3500,7 @@ class ReqGetInfoHeadersInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['headers', 'expiration']:
 			if getattr(self, field) is None:
@@ -3455,6 +3539,7 @@ class SyncUserProfileResult(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'username', 'unk2', 'unk3', 'country', 'unk4', 'unk5', 'unk6']:
 			if getattr(self, field) is None:
@@ -3524,6 +3609,7 @@ class UserInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def max_version(self, settings):
 		version = 0
 		version = 1
@@ -3628,6 +3714,7 @@ class UnknownStruct1(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk1', 'unk2', 'unk3', 'unk4']:
 			if getattr(self, field) is None:
@@ -3663,6 +3750,7 @@ class UnknownStruct3(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk1', 'unk2']:
 			if getattr(self, field) is None:
@@ -3694,6 +3782,7 @@ class UnknownStruct6(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk1', 'unk2']:
 			if getattr(self, field) is None:

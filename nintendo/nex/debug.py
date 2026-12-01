@@ -24,6 +24,7 @@ class ApiCall(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['name', 'time', 'pid']:
 			if getattr(self, field) is None:
@@ -62,6 +63,7 @@ class ApiCallSummary(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['name', 'limit_exceeded', 'duration', 'limit', 'start', 'limit_exceeded_count', 'total_count']:
 			if getattr(self, field) is None:

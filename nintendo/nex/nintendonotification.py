@@ -31,6 +31,7 @@ class u8KeyValue(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['key', 'value']:
 			if getattr(self, field) is None:
@@ -63,6 +64,7 @@ class u32KeyValue(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['key', 'value']:
 			if getattr(self, field) is None:
@@ -95,6 +97,7 @@ class u64KeyValue(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['key', 'value']:
 			if getattr(self, field) is None:
@@ -127,6 +130,7 @@ class StringKeyValue(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['key', 'value']:
 			if getattr(self, field) is None:
@@ -160,6 +164,7 @@ class NintendoNotificationEvent(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['type', 'pid', 'data']:
 			if getattr(self, field) is None:
@@ -195,6 +200,7 @@ class NintendoNotificationEventGeneral(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['param1', 'param2', 'param3', 'text']:
 			if getattr(self, field) is None:
@@ -233,6 +239,7 @@ class NintendoNotificationEventKeyValue(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['u8', 'u32', 'u64', 'string']:
 			if getattr(self, field) is None:
@@ -272,6 +279,7 @@ class NintendoNotificationEventProfile(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['region', 'country', 'area', 'language', 'platform']:
 			if getattr(self, field) is None:

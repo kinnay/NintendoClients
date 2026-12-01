@@ -877,6 +877,7 @@ class CodeGenerator:
 		stream.write_line("\treturn NotImplemented")
 		stream.write_line("return self.__key() == other.__key()")
 		stream.unindent()
+		stream.write_line()
 	
 	def collect_struct_fields(self, struct):
 		hierarchy = []

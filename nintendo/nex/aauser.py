@@ -23,6 +23,7 @@ class ApplicationInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['title_id', 'title_version']:
 			if getattr(self, field) is None:

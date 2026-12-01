@@ -28,6 +28,7 @@ class NotificationEvent(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def max_version(self, settings):
 		version = 0
 		if settings["nex.version"] >= 40000:

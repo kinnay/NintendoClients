@@ -45,6 +45,7 @@ class Gathering(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -90,6 +91,7 @@ class GatheringURLs(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['gid', 'urls']:
 			if getattr(self, field) is None:
@@ -122,6 +124,7 @@ class GatheringStats(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'flags', 'values']:
 			if getattr(self, field) is None:
@@ -156,6 +159,7 @@ class Invitation(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['gid', 'guest', 'message']:
 			if getattr(self, field) is None:
@@ -191,6 +195,7 @@ class ParticipantDetails(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'name', 'message', 'participants']:
 			if getattr(self, field) is None:
@@ -227,6 +232,7 @@ class DeletionEntry(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['gid', 'pid', 'reason']:
 			if getattr(self, field) is None:
@@ -259,6 +265,7 @@ class MatchmakeParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -300,6 +307,7 @@ class MatchmakeSessionSearchCriteria(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		if settings["nex.version"] >= 30500:
 			pass
@@ -378,6 +386,7 @@ class MatchmakeSession(Gathering):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def max_version(self, settings):
 		version = 0
 		if 30000 <= settings["nex.version"] < 40000:
@@ -503,6 +512,7 @@ class MatchmakeBlockListParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -534,6 +544,7 @@ class CreateMatchmakeSessionParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['additional_participants', 'gid_for_participation_check', 'options', 'join_message', 'num_participants']:
 			if getattr(self, field) is None:
@@ -582,6 +593,7 @@ class JoinMatchmakeSessionParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['gid', 'participants', 'gid_for_participation_check', 'options', 'behavior', 'user_password', 'system_password', 'join_message', 'num_participants', 'extra_participants']:
 			if getattr(self, field) is None:
@@ -646,6 +658,7 @@ class UpdateMatchmakeSessionParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['gid', 'modification_flags', 'attributes', 'open_participation', 'application_buffer', 'progress_score', 'started_time', 'user_password', 'game_mode', 'description', 'min_participants', 'max_participants', 'matchmake_system', 'participation_policy', 'policy_argument', 'codeword']:
 			if getattr(self, field) is None:
@@ -714,6 +727,7 @@ class AutoMatchmakeParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['participants', 'gid_for_participation_check', 'options', 'join_message', 'num_participants', 'search_criteria', 'target_gids']:
 			if getattr(self, field) is None:
@@ -760,6 +774,7 @@ class FindMatchmakeSessionByParticipantParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pids', 'options']:
 			if getattr(self, field) is None:
@@ -793,6 +808,7 @@ class FindMatchmakeSessionByParticipantResult(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid']:
 			if getattr(self, field) is None:
@@ -830,6 +846,7 @@ class PersistentGathering(Gathering):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['type', 'password', 'attribs', 'application_buffer', 'participation_start', 'participation_end', 'matchmake_session_count', 'num_participants']:
 			if getattr(self, field) is None:
@@ -874,6 +891,7 @@ class SimpleCommunity(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['gid', 'matchmake_session_count']:
 			if getattr(self, field) is None:
@@ -905,6 +923,7 @@ class PlayingSession(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'gathering']:
 			if getattr(self, field) is None:
@@ -938,6 +957,7 @@ class SimplePlayingSession(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'gid', 'game_mode', 'attribute']:
 			if getattr(self, field) is None:
@@ -976,6 +996,7 @@ class MatchmakeRefereeRound(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['id', 'gid', 'state', 'personal_data_category', 'results']:
 			if getattr(self, field) is None:
@@ -1014,6 +1035,7 @@ class MatchmakeRefereeStartRoundParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['personal_data_category', 'gid', 'pids']:
 			if getattr(self, field) is None:
@@ -1047,6 +1069,7 @@ class MatchmakeRefereeEndRoundParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['round_id', 'results']:
 			if getattr(self, field) is None:
@@ -1081,6 +1104,7 @@ class MatchmakeRefereePersonalRoundResult(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'personal_round_result_flag', 'round_win_loss', 'rating_change', 'buffer']:
 			if getattr(self, field) is None:
@@ -1132,6 +1156,7 @@ class MatchmakeRefereeStats(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unique_id', 'category', 'pid', 'recent_disconnection', 'recent_violation', 'recent_mismatch', 'recent_win', 'recent_loss', 'recent_draw', 'total_disconnect', 'total_violation', 'total_mismatch', 'total_win', 'total_loss', 'total_draw', 'rating_value']:
 			if getattr(self, field) is None:
@@ -1191,6 +1216,7 @@ class MatchmakeRefereeStatsTarget(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'category']:
 			if getattr(self, field) is None:
@@ -1222,6 +1248,7 @@ class MatchmakeRefereeStatsInitParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['category', 'initial_rating']:
 			if getattr(self, field) is None:
@@ -1260,6 +1287,7 @@ class SimpleSearchObject(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def max_version(self, settings):
 		version = 0
 		if settings["nex.version"] >= 40000:
@@ -1324,6 +1352,7 @@ class SimpleSearchDateTimeAttribute(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['start_daytime', 'end_daytime', 'start_time', 'end_time', 'start_datetime', 'end_datetime']:
 			if getattr(self, field) is None:
@@ -1367,6 +1396,7 @@ class SimpleSearchParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -1404,6 +1434,7 @@ class SimpleSearchCondition(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['value', 'operator']:
 			if getattr(self, field) is None:

@@ -23,6 +23,7 @@ class ConnectionData(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['station', 'connection_id']:
 			if getattr(self, field) is None:
@@ -53,6 +54,7 @@ class NintendoLoginData(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['token']:
 			if getattr(self, field) is None:

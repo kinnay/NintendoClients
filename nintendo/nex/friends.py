@@ -24,6 +24,7 @@ class AccountExtraInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['local_friend_code', 'move_count', 'token']:
 			if getattr(self, field) is None:
@@ -58,6 +59,7 @@ class FriendComment(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'comment', 'modified_at']:
 			if getattr(self, field) is None:
@@ -92,6 +94,7 @@ class FriendKey(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk1', 'unk2']:
 			if getattr(self, field) is None:
@@ -124,6 +127,7 @@ class FriendMii(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'modified_at']:
 			if getattr(self, field) is None:
@@ -159,6 +163,7 @@ class FriendMiiList(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk1', 'unk2']:
 			if getattr(self, field) is None:
@@ -202,6 +207,7 @@ class FriendPersistentInfo(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'region', 'country', 'area', 'language', 'platform', 'message', 'message_updated', 'friended', 'last_online']:
 			if getattr(self, field) is None:
@@ -253,6 +259,7 @@ class FriendPicture(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk', 'data', 'datetime']:
 			if getattr(self, field) is None:
@@ -287,6 +294,7 @@ class FriendPresence(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid']:
 			if getattr(self, field) is None:
@@ -320,6 +328,7 @@ class FriendRelationship(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'friend_code', 'is_complete']:
 			if getattr(self, field) is None:
@@ -354,6 +363,7 @@ class GameKey(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -386,6 +396,7 @@ class Mii(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['name', 'unk1', 'unk2', 'mii_data']:
 			if getattr(self, field) is None:
@@ -424,6 +435,7 @@ class MiiList(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk1', 'unk2', 'unk3', 'mii_datas']:
 			if getattr(self, field) is None:
@@ -466,6 +478,7 @@ class MyProfile(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['region', 'country', 'area', 'language', 'platform', 'local_friend_code_seed', 'mac_address', 'serial_number']:
 			if getattr(self, field) is None:
@@ -518,6 +531,7 @@ class NintendoPresence(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['changed_bit_flag', 'game_mode_description', 'join_availability_flag', 'matchmake_system_type', 'join_game_id', 'join_game_mode', 'owner_pid', 'join_group_id', 'application_data']:
 			if getattr(self, field) is None:
@@ -566,6 +580,7 @@ class PlayedGame(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['datetime']:
 			if getattr(self, field) is None:
@@ -599,6 +614,7 @@ class BlacklistedPrincipal(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['since']:
 			if getattr(self, field) is None:
@@ -634,6 +650,7 @@ class Comment(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk', 'text', 'changed']:
 			if getattr(self, field) is None:
@@ -672,6 +689,7 @@ class FriendInfo(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['befriended', 'last_online', 'unk']:
 			if getattr(self, field) is None:
@@ -713,6 +731,7 @@ class FriendRequest(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['sent']:
 			if getattr(self, field) is None:
@@ -754,6 +773,7 @@ class FriendRequestMessage(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['friend_request_id', 'unk1', 'unk2', 'message', 'unk3', 'string', 'datetime', 'expires']:
 			if getattr(self, field) is None:
@@ -803,6 +823,7 @@ class MiiV2(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['name', 'data']:
 			if getattr(self, field) is None:
@@ -842,6 +863,7 @@ class NNAInfo(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -876,6 +898,7 @@ class NintendoCreateAccountData(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['token', 'birthday', 'unk']:
 			if getattr(self, field) is None:
@@ -925,6 +948,7 @@ class NintendoPresenceV2(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		pass
 	
@@ -984,6 +1008,7 @@ class PersistentNotification(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['unk1', 'unk2', 'unk3', 'unk4', 'string']:
 			if getattr(self, field) is None:
@@ -1024,6 +1049,7 @@ class PrincipalBasicInfo(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'nnid']:
 			if getattr(self, field) is None:
@@ -1061,6 +1087,7 @@ class PrincipalPreference(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['show_online_status', 'show_current_title', 'block_friend_requests']:
 			if getattr(self, field) is None:
@@ -1095,6 +1122,7 @@ class PrincipalRequestBlockSetting(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['pid', 'blocked']:
 			if getattr(self, field) is None:

@@ -29,6 +29,7 @@ class MessageRecipient(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['type', 'pid', 'gid']:
 			if getattr(self, field) is None:
@@ -69,6 +70,7 @@ class UserMessage(common.Data):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['id', 'parent_id', 'sender', 'reception_time', 'life_time', 'flags', 'subject', 'sender_name']:
 			if getattr(self, field) is None:
@@ -114,6 +116,7 @@ class TextMessage(UserMessage):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['body']:
 			if getattr(self, field) is None:
@@ -143,6 +146,7 @@ class BinaryMessage(UserMessage):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['body']:
 			if getattr(self, field) is None:

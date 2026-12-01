@@ -36,6 +36,7 @@ class Ranking2CategorySetting(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['min_score', 'max_score', 'lowest_rank', 'reset_month', 'reset_day', 'reset_hour', 'reset_mode', 'max_seasons_to_go_back', 'score_order']:
 			if getattr(self, field) is None:
@@ -97,6 +98,7 @@ class Ranking2ChartInfo(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['create_time', 'index', 'category', 'season', 'bins_size', 'sampling_rate', 'score_order', 'estimate_length', 'estimate_highest_score', 'estimate_lowest_score', 'estimate_median_score', 'estimate_average_score', 'highest_bins_score', 'lowest_bins_score', 'bins_width', 'attribute1', 'attribute2', 'quantities']:
 			if getattr(self, field) is None:
@@ -160,6 +162,7 @@ class Ranking2ChartInfoInput(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['chart_index', 'seasons_to_go_back']:
 			if getattr(self, field) is None:
@@ -192,6 +195,7 @@ class Ranking2CommonData(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['username', 'mii', 'binary_data']:
 			if getattr(self, field) is None:
@@ -226,6 +230,7 @@ class Ranking2EstimateScoreRankInput(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['category', 'seasons_to_go_back', 'score']:
 			if getattr(self, field) is None:
@@ -263,6 +268,7 @@ class Ranking2EstimateScoreRankOutput(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['rank', 'length', 'score', 'category', 'season', 'sampling_rate']:
 			if getattr(self, field) is None:
@@ -306,6 +312,7 @@ class Ranking2GetByListParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['category', 'offset', 'length', 'sort_flags', 'option_flags', 'seasons_to_go_back']:
 			if getattr(self, field) is None:
@@ -352,6 +359,7 @@ class Ranking2GetParam(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['category']:
 			if getattr(self, field) is None:
@@ -399,6 +407,7 @@ class Ranking2Info(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['data', 'lowest_rank', 'num_entries', 'season']:
 			if getattr(self, field) is None:
@@ -438,6 +447,7 @@ class Ranking2RankData(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['misc', 'unique_id', 'pid', 'rank', 'score']:
 			if getattr(self, field) is None:
@@ -478,6 +488,7 @@ class Ranking2ScoreData(common.Structure):
 		if type(self) is not type(other):
 			return NotImplemented
 		return self.__key() == other.__key()
+	
 	def check_required(self, settings, version):
 		for field in ['misc', 'category', 'score']:
 			if getattr(self, field) is None:
