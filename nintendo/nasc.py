@@ -1,6 +1,8 @@
 
 from anynet import http, tls
 from nintendo import resources
+from typing import Mapping, MutableMapping
+
 import datetime
 import secrets
 import base64
@@ -26,10 +28,14 @@ def b64encode(text: str | bytes) -> str:
 	text = base64.b64encode(text).decode()
 	return text.replace("+", ".").replace("/", "-").replace("=", "*")
 
-def decode_form(form: dict[str, str]) -> dict[str, bytes]:
-	return {key: b64decode(value) for key, value in form.items()}
+def decode_form(form: Mapping[str, str | None]) -> dict[str, bytes]:
+	decoded = {}
+	for key, value in form.items():
+		if value is not None:
+			decoded[key] = b64decode(value)
+	return decoded
 
-def encode_form(form: dict[str, str | bytes]) -> dict[str, str]:
+def encode_form(form: dict[str, str | bytes]) -> dict[str, str | None]:
 	return {key: b64encode(value) for key, value in form.items()}
 
 def parse_date(text: str) -> datetime.datetime:
@@ -71,8 +77,8 @@ class LoginResponse:
 	token: str
 	datetime: datetime.datetime
 
-	def __init__(self, form: dict[str, bytes]):
-		host, port = form["locator"].decode().split(":")
+	def __init__(self, form: MutableMapping[str, bytes]):
+		host, port = (form["locator"].decode()).split(":")
 		
 		self.host = host
 		self.port = int(port)
@@ -213,27 +219,33 @@ class NASCClient:
 	def set_environment(self, environment: str) -> None:
 		self._environment = environment
 
-	async def request(self, req: http.HTTPRequest) -> http.HTTPResponse:
+	async def request(
+		self, req: http.HTTPRequest, form: dict[str, str | bytes]
+	) -> dict[str, bytes]:
 		# Apply Nintendo's custom base64 encoding
-		req.form = encode_form(req.form)
+		req.form = encode_form(form)
 		
 		# Must manually decode form here since server doesn't return correct
 		# content-type
 		response = await http.request(self._url, req, self._context)
-		response.form = decode_form(http.formdecode(response.text))
+		if response.text is None:
+			raise RuntimeError("Expected plain text HTTP response")
+
+		response_form = decode_form(http.formdecode(response.text))
 		
-		return_code = response.form["returncd"].decode()
+		return_code = response_form["returncd"].decode()
 		if return_code == "null" or int(return_code) != 1:
-			raise NASCError(response.status_code, response.form)
+			raise NASCError(response.status_code, response_form)
 		
-		return response
+		return response_form
 
 	async def login(
 		self, game_server_id: int, nickname: str = ""
 	) -> LoginResponse:
 		if self._title_id is None:
 			raise ValueError("Please configure the title (set_title)")
-		if self._serial_number is None:
+		if self._serial_number is None or self._mac_address is None or \
+		   self._fcd_cert is None:
 			raise ValueError("Please configure the device (set_device)")
 		if self._pid is None and self._password is None:
 			raise ValueError(
@@ -253,36 +265,36 @@ class NASCClient:
 		now = datetime.datetime.now()
 		device_time = now.strftime("%y%m%d%H%M%S")
 
-		req.form = {}
-		req.form["gameid"] = f"{game_server_id:08X}"
-		req.form["sdkver"] = \
+		form: dict[str, str | bytes] = {}
+		form["gameid"] = f"{game_server_id:08X}"
+		form["sdkver"] = \
 			f"{self._sdk_version_major:03}{self._sdk_version_minor:03}"
-		req.form["titleid"] = f"{self._title_id:016X}"
-		req.form["gamecd"] = self._product_code
-		req.form["gamever"] = f"{self._title_version:04X}"
-		req.form["mediatype"] = str(self._media_type)
-		if self._media_type == MEDIA_TYPE_CARTRIDGE:
-			req.form["romid"] = self._rom_id
-		req.form["makercd"] = self._maker_code
-		req.form["unitcd"] = self._unit_code
-		req.form["macadr"] = self._mac_address
-		req.form["bssid"] = self._bss_id
-		req.form["apinfo"] = self._ap_info
-		req.form["fcdcert"] = self._fcd_cert
-		req.form["devname"] = self._device_name.encode("utf-16-le")
-		req.form["servertype"] = self._environment
-		req.form["fpdver"] = f"{self._fpd_version:04X}"
-		req.form["devtime"] = device_time
-		req.form["lang"] = f"{self._language:02X}"
-		req.form["region"] = f"{self._region:02X}"
-		req.form["csnum"] = self._serial_number
+		form["titleid"] = f"{self._title_id:016X}"
+		form["gamecd"] = self._product_code
+		form["gamever"] = f"{self._title_version:04X}"
+		form["mediatype"] = str(self._media_type)
+		if self._media_type == MEDIA_TYPE_CARTRIDGE and self._rom_id:
+			form["romid"] = self._rom_id
+		form["makercd"] = self._maker_code
+		form["unitcd"] = self._unit_code
+		form["macadr"] = self._mac_address
+		form["bssid"] = self._bss_id
+		form["apinfo"] = self._ap_info
+		form["fcdcert"] = self._fcd_cert
+		form["devname"] = self._device_name.encode("utf-16-le")
+		form["servertype"] = self._environment
+		form["fpdver"] = f"{self._fpd_version:04X}"
+		form["devtime"] = device_time
+		form["lang"] = f"{self._language:02X}"
+		form["region"] = f"{self._region:02X}"
+		form["csnum"] = self._serial_number
 		if self._pid_hmac is not None:
-			req.form["uidhmac"] = self._pid_hmac
-			req.form["userid"] = str(self._pid)
-		else:
-			req.form["passwd"] = self._password
-		req.form["action"] = "LOGIN"
-		req.form["ingamesn"] = nickname
+			form["uidhmac"] = self._pid_hmac
+			form["userid"] = str(self._pid)
+		elif self._password is not None:
+			form["passwd"] = self._password
+		form["action"] = "LOGIN"
+		form["ingamesn"] = nickname
 		
-		response = await self.request(req)
-		return LoginResponse(response.form)
+		response = await self.request(req, form)
+		return LoginResponse(response)

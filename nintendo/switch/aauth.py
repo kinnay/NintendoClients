@@ -9,6 +9,7 @@ from anynet import tls, http
 from nintendo import resources
 from typing import Any, Awaitable, Callable
 
+import curl_cffi
 import struct
 import base64
 
@@ -263,7 +264,7 @@ class AAuthClient:
 			req.headers["Accept"] = "*/*"
 			if use_power_state:
 				req.headers["X-Nintendo-PowerState"] = self._power_state
-			req.headers["Content-Length"] = 0
+			req.headers["Content-Length"] = str(0)
 			req.headers["Content-Type"] = "application/x-www-form-urlencoded"
 		elif self._system_version < 2000:
 			req.headers["Host"] = self._host
@@ -271,7 +272,7 @@ class AAuthClient:
 			req.headers["Content-Type"] = "application/x-www-form-urlencoded"	
 			if use_power_state:
 				req.headers["X-Nintendo-PowerState"] = self._power_state
-			req.headers["Content-Length"] = 0
+			req.headers["Content-Length"] = str(0)
 		else:
 			req.headers["Host"] = self._host
 			req.headers["Accept"] = "*/*"
@@ -279,8 +280,8 @@ class AAuthClient:
 			req.headers["Content-Type"] = "application/x-www-form-urlencoded"
 			if use_power_state:
 				req.headers["X-Nintendo-PowerState"] = self._power_state
-			req.headers["Content-Length"] = 0
-		
+			req.headers["Content-Length"] = str(0)
+
 		response = await self._request_callback(self._host, req, self._context)
 		if response.json and "errors" in response.json:
 			logger.error("AAuth server returned errors:")

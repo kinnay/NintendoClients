@@ -152,14 +152,14 @@ class FiveClient:
 			if req.json is not None:
 				req.headers["Content-Type"] = "application/json"
 				req.headers["Authorization"] = "Bearer " + access_token
-				req.headers["Content-Length"] = 0
+				req.headers["Content-Length"] = str(0)
 			elif req.form is not None:
 				req.headers["Content-Type"] = "application/x-www-form-urlencoded"
 				req.headers["Authorization"] = "Bearer " + access_token
-				req.headers["Content-Length"] = 0
+				req.headers["Content-Length"] = str(0)
 			else:
 				req.headers["Authorization"] = "Bearer " + access_token
-				req.headers["Content-Length"] = 0
+				req.headers["Content-Length"] = str(0)
 				req.headers["Content-Type"] = "application/x-www-form-urlencoded"
 		else:
 			req.headers["Authorization"] = "Bearer " + access_token

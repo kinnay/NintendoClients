@@ -315,16 +315,16 @@ class NNASClient:
 		cert: str | None = None
 	) -> None:
 		req.headers["Host"] = self._url
-		req.headers["X-Nintendo-Platform-ID"] = self._platform_id
-		req.headers["X-Nintendo-Device-Type"] = self._device_type
+		req.headers["X-Nintendo-Platform-ID"] = str(self._platform_id)
+		req.headers["X-Nintendo-Device-Type"] = str(self._device_type)
 		
 		if self._device_id is not None:
-			req.headers["X-Nintendo-Device-ID"] = self._device_id
+			req.headers["X-Nintendo-Device-ID"] = str(self._device_id)
 		if self._serial_number is not None:
 			req.headers["X-Nintendo-Serial-Number"] = self._serial_number
 			
 		req.headers["X-Nintendo-System-Version"] = f"{self._system_version:04X}"
-		req.headers["X-Nintendo-Region"] = self._region
+		req.headers["X-Nintendo-Region"] = str(self._region)
 		req.headers["X-Nintendo-Country"] = self._country
 		req.headers["Accept-Language"] = self._language
 		
@@ -359,6 +359,10 @@ class NNASClient:
 				f"{response.text}"
 			)
 			raise NNASError(status_code, response.xml)
+
+		if response.xml is None:
+			raise RuntimeError("Server response does not contain an XML tree")
+
 		return response.xml
 		
 	async def login(

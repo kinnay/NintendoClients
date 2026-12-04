@@ -435,14 +435,14 @@ class DAuthClient:
 			req.headers["User-Agent"] = self._user_agent
 			req.headers["Accept"] = "*/*"
 			req.headers["X-Nintendo-PowerState"] = self._power_state
-			req.headers["Content-Length"] = 0
+			req.headers["Content-Length"] = str(0)
 			req.headers["Content-Type"] = "application/x-www-form-urlencoded"
 		elif self._system_version < 2000:
 			req.headers["Host"] = self._host
 			req.headers["Accept"] = "*/*"
 			req.headers["Content-Type"] = "application/x-www-form-urlencoded"
 			req.headers["X-Nintendo-PowerState"] = self._power_state
-			req.headers["Content-Length"] = 0
+			req.headers["Content-Length"] = str(0)
 		else:
 			req.headers["Host"] = self._host
 			req.headers["Accept"] = "*/*"
@@ -452,7 +452,7 @@ class DAuthClient:
 			else:
 				req.headers["Content-Type"] = "application/x-www-form-urlencoded"
 			req.headers["X-Nintendo-PowerState"] = self._power_state
-			req.headers["Content-Length"] = 0
+			req.headers["Content-Length"] = str(0)
 		
 		response = await self._request_callback(self._host, req, self._context)
 		if response.json and "errors" in response.json:
@@ -466,7 +466,7 @@ class DAuthClient:
 	async def challenge(self) -> Any:
 		req = http.HTTPRequest.post("/v%i/challenge" %self._api_version)
 		req.form = {
-			"key_generation": self._key_generation
+			"key_generation": str(self._key_generation)
 		}
 		
 		response = await self._request(req)
@@ -494,7 +494,7 @@ class DAuthClient:
 			"challenge": challenge["challenge"],
 			"client_id": f"{client_id:016x}",
 			"ist": "true" if self._region == 2 else "false",
-			"key_generation": self._key_generation,
+			"key_generation": str(self._key_generation),
 			"system_version": self._system_version_hash
 		}
 		if self._api_version >= 7 and edge_token:

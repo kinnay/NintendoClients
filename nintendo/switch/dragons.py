@@ -186,9 +186,9 @@ class DragonsClient:
 			req.headers["Nintendo-Account-Id"] = f"{account_id:016x}"
 		if req.json is not None:
 			req.headers["Content-Type"] = "application/json"
-			req.headers["Content-Length"] = 0
+			req.headers["Content-Length"] = str(0)
 		else:
-			req.headers["Content-Length"] = 0
+			req.headers["Content-Length"] = str(0)
 			if self._system_version < 1700:
 				req.headers["Content-Type"] = \
 					"application/x-www-form-urlencoded"
@@ -212,7 +212,7 @@ class DragonsClient:
 		req.headers["Content-Type"] = "application/json"
 		req.headers["DeviceAuthorization"] = "Bearer " + device_token
 		req.headers["Nintendo-Application-Id"] = f"{title_id:016x}"
-		req.headers["Content-Length"] = 0
+		req.headers["Content-Length"] = str(0)
 		
 		response = await self._request_callback(
 			self._host_dragons, req, self._context

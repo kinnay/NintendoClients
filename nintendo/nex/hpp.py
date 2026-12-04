@@ -59,12 +59,12 @@ class HppClient:
 		req = http.HTTPRequest.post(f"https://{self.host()}/hpp/")
 		req.headers["Host"] = self.host()
 		req.headers["pid"] = str(self._pid)
-		req.headers["version"] = self._nex_version
+		req.headers["version"] = str(self._nex_version)
 		req.headers["token"] = "normaltoken"
 		req.headers["signature1"] = signature1.upper()
 		req.headers["signature2"] = signature2.upper()
 		req.headers["Content-Type"] = "multipart/form-data"
-		req.headers["Content-Length"] = 0
+		req.headers["Content-Length"] = str(0)
 		req.boundary = "--------BOUNDARY--------" + random
 		req.files = {"file": data}
 		

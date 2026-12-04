@@ -262,7 +262,7 @@ class BAASClient:
 		self, user_id: int, access_token: str, count: int = 300
 	) -> Any:
 		req = http.HTTPRequest.get(f"/2.0.0/users/{user_id:016x}/friends")
-		req.params = {"count": count}
+		req.params = {"count": str(count)}
 		response = await self._request(req, access_token, MODULE_FRIENDS)
 		return response.json
 	
@@ -270,6 +270,8 @@ class BAASClient:
 		self, req: http.HTTPRequest, token: str | None, module: str, *,
 		use_power_state: bool = False
 	) -> http.HTTPResponse:
+		host = self.get_host(module)
+
 		# This is somewhat complicated because we want to
 		# put the headers in the correct order
 		content_type = "application/x-www-form-urlencoded"
@@ -279,7 +281,7 @@ class BAASClient:
 			else:
 				content_type = "application/json"
 		
-		req.headers["Host"] = self._host
+		req.headers["Host"] = host
 		if module == MODULE_ACCOUNT and self._system_version >= 2100:
 			req.headers["Accept"] = "*/*"
 			req.headers["User-Agent"] = self._user_agent %module
@@ -290,7 +292,7 @@ class BAASClient:
 			if use_power_state:
 				req.headers["X-Nintendo-PowerState"] = self._power_state
 			if req.method != "GET":
-				req.headers["Content-Length"] = 0
+				req.headers["Content-Length"] = str(0)
 		else:
 			req.headers["User-Agent"] = self._user_agent %module
 			req.headers["Accept"] = "*/*"
@@ -303,14 +305,14 @@ class BAASClient:
 			
 			if req.method != "GET":
 				if req.json is None:
-					req.headers["Content-Length"] = 0
+					req.headers["Content-Length"] = str(0)
 					req.headers["Content-Type"] = content_type
 				else:
 					if module != MODULE_FRIENDS:
 						req.headers["Content-Type"] = content_type
-					req.headers["Content-Length"] = 0
+					req.headers["Content-Length"] = str(0)
 		
-		response = await self._request_callback(self._host, req, self._context)
+		response = await self._request_callback(host, req, self._context)
 		if response.json and "errorCode" in response.json:
 			logger.warning("BAAS server returned an error: %s" %response.json)
 			raise BAASError(response)
