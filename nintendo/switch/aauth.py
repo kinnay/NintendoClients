@@ -9,7 +9,6 @@ from anynet import tls, http
 from nintendo import resources
 from typing import Any, Awaitable, Callable
 
-import curl_cffi
 import struct
 import base64
 
