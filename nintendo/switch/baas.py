@@ -75,9 +75,10 @@ USER_AGENT = {
 	2300: "libcurl (%s; 789f928b-138e-4b2f-afeb-1acae821d897; SDK 23.3.0.0; Add-on 23.3.0.0)",
 	2301: "libcurl (%s; 789f928b-138e-4b2f-afeb-1acae821d897; SDK 23.3.0.0; Add-on 23.3.0.0)",
 	2350: "libcurl (%s; 789f928b-138e-4b2f-afeb-1acae821d897; SDK 23.3.0.0; Add-on 23.3.0.0)",
+	2360: "libcurl (%s; 789f928b-138e-4b2f-afeb-1acae821d897; SDK 23.3.0.0; Add-on 23.3.0.0)",
 }
 
-LATEST_VERSION = 2350
+LATEST_VERSION = 2360
 
 
 class PresenceState:

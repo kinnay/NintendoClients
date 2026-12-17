@@ -76,9 +76,10 @@ API_VERSION = {
 	2300: 2,
 	2301: 2,
 	2350: 2,
+	2360: 2,
 }
 
-LATEST_VERSION = 2350
+LATEST_VERSION = 2360
 
 
 class DragonsError(Exception):

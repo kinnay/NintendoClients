@@ -1,6 +1,14 @@
 
 ## Changelog
 
+### 5.3.0
+* Added support for Switch system version 23.6.0.
+* [NEX] PRUDP ping packets are now sent without `FLAG_RELIABLE` to match the behavior of official clients more closely.
+* [NEX] Added data structures and implementation for the `report_data_store_content` method of the screening protocol.
+* [NEX] Give the previously unknown `SimpleSearchParam` fields a meaningful name.
+
+*Released on 2026-12-17*
+
 ### 5.2.0
 * Added support for Switch system version 23.5.0.
 
